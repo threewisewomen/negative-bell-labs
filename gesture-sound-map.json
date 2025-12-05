@@ -1,0 +1,34 @@
+{
+  "flick": {
+    "west": "sinister-laugh-140131",
+    "east": "sus-meme-sound-181271",
+    "north": "wowowowowowowow-103214",
+    "south": "yeah-boy-114748",
+    "center": null
+  },
+  "airwheel": {
+    "clockwise": null,
+    "counterclockwise": null
+  },
+  "tap": {
+    "north": null,
+    "south": null,
+    "east": null,
+    "west": null,
+    "center": null
+  },
+  "double_tap": {
+    "north": null,
+    "south": null,
+    "east": null,
+    "west": null,
+    "center": null
+  },
+  "touch": {
+    "north": "sinister-laugh-140131",
+    "south": "sus-meme-sound-181271",
+    "east": "wowowowowowowow-103214",
+    "west": "yeah-boy-114748",
+    "center": null
+  }
+}
