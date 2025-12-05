@@ -5,13 +5,7 @@ import json
 import signal
 import sys
 import os
-
-# Flick library
-try:
-    from flicklib import flick
-except ImportError:
-    print("Error: flicklib not found. Install Flick software first.")
-    sys.exit(1)
+import flicklib
 
 # Load configs
 script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -44,16 +38,16 @@ def trigger_sound(sound_name):
     except Exception as e:
         print(f"✗ Error: {e}")
 
-@flick.flick()
+@flicklib.flick()
 def flick_gesture(start, finish):
     """Detect flick gestures"""
-    direction = finish[0]
+    direction = finish
     sound = gesture_map.get('flick', {}).get(direction)
     if sound:
         print(f"Flick {direction.upper()}")
         trigger_sound(sound)
 
-@flick.airwheel()
+@flicklib.airwheel()
 def airwheel(delta):
     """Circular gesture"""
     if delta > 5:
@@ -67,28 +61,28 @@ def airwheel(delta):
             print("Airwheel COUNTER-CLOCKWISE")
             trigger_sound(sound)
 
-@flick.tap()
+@flicklib.tap()
 def tap(position):
     """Single tap"""
-    sound = gesture_map.get('tap', {}).get(position[0])
+    sound = gesture_map.get('tap', {}).get(position)
     if sound:
-        print(f"Tap {position[0].upper()}")
+        print(f"Tap {position.upper()}")
         trigger_sound(sound)
 
-@flick.double_tap()
+@flicklib.double_tap()
 def double_tap(position):
     """Double tap"""
-    sound = gesture_map.get('double_tap', {}).get(position[0])
+    sound = gesture_map.get('double_tap', {}).get(position)
     if sound:
-        print(f"Double Tap {position[0].upper()}")
+        print(f"Double Tap {position.upper()}")
         trigger_sound(sound)
 
-@flick.touch()
+@flicklib.touch()
 def touch(position):
     """Touch"""
-    sound = gesture_map.get('touch', {}).get(position[0])
+    sound = gesture_map.get('touch', {}).get(position)
     if sound:
-        print(f"Touch {position[0].upper()}")
+        print(f"Touch {position.upper()}")
         trigger_sound(sound)
 
 def signal_handler(sig, frame):
